@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qaren</title>
+<meta name="claude:search" content="Parody landing page for Qaren, a fictional app for anonymously reporting neighbors for HOA violations. It reads like a slick startup site with features, pricing, testimonials, a random violation finder and Qaren Go, a feature for summoning a store manager, and has a Classic Mode toggle that restyles it as an old plain-text neighborhood message board. Satire, joke product page, fake SaaS pitch.">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="mask-icon" href="assets/mask-icon.svg" color="#4C044B">
+<link rel="manifest" href="assets/site.webmanifest">
+<meta name="theme-color" content="#4C044B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a too-polished startup page in "HOA approved" colors, interrupted by
+   fluorescent citation-sticker orange. One loud thing (the sticker), everything else compliant. */
+:root {
+  color-scheme: light;
+  --paper: #F2F4EC;        /* Compliant White */
+  --panel: #FFFFFF;
+  --ink: #11231A;          /* Hedge, trimmed */
+  --muted: #5A6A60;
+  --lawn: #1E7B40;         /* 3.5 inches exactly */
+  --cite: #FF5A1F;         /* citation sticker */
+  --greige: #D3CCBC;       /* Agreeable Greige */
+  --line: #D5DACE;
+  --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", "Courier New", monospace;
+  --r: 18px;
+  --shadow: 0 1px 0 rgba(17,35,26,.06), 0 18px 40px -22px rgba(17,35,26,.35);
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--lawn); }
+:focus-visible { outline: 3px solid var(--cite); outline-offset: 3px; }
+
+/* nav */
+.nav { display: flex; align-items: center; gap: 20px; padding: 18px 0; flex-wrap: wrap; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.04em; text-decoration: none; display: flex; align-items: baseline; gap: 7px; }
+.mark { display: inline-block; width: 1.15em; height: 1.15em; align-self: center; background: currentColor; -webkit-mask: url(assets/logo-mark.svg) center / contain no-repeat; mask: url(assets/logo-mark.svg) center / contain no-repeat; }
+.logo small { font-family: var(--mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0; color: var(--muted); }
+.nav-links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; align-items: center; }
+.nav-links a { text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav-links a:hover { color: var(--lawn); }
+.btn { font: 600 15.5px var(--body); border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer; background: var(--ink); color: var(--paper); text-decoration: none; display: inline-block; }
+.btn:hover { background: var(--lawn); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.btn.loud { background: var(--cite); color: #1b0d05; }
+.btn.loud:hover { background: var(--ink); color: var(--paper); }
+.modebtn { font: 500 12.5px var(--mono); background: var(--greige); color: var(--ink); border: 0; border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+.modebtn:hover { background: var(--ink); color: var(--paper); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.25fr .9fr; gap: 48px; align-items: center; padding: 40px 0 72px; }
+.hero h1 { font-size: clamp(40px, 6.1vw, 80px); font-weight: 800; margin: 18px 0 22px; }
+.hero h1 em { font-style: normal; color: var(--lawn); }
+.lede { font-size: 20px; color: var(--muted); max-width: 34em; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; align-items: center; }
+.fine { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.waitlist { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--cite); background: var(--panel); font-size: 15.5px; max-width: 34em; }
+.waitlist[hidden] { display: none; }
+
+.phone-wrap { position: relative; isolation: isolate; justify-self: center; width: min(340px, 100%); }
+.iphone { position: relative; border-radius: 58px; padding: 3px; background: linear-gradient(135deg, #9a9c97 0%, #40423f 22%, #b4b6b0 48%, #343633 72%, #8b8d88 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 44px 60px -34px rgba(17,35,26,.6), 0 18px 28px -18px rgba(17,35,26,.35); }
+.ibtn { position: absolute; z-index: -1; width: 5px; border-radius: 2px; background: linear-gradient(180deg, #8b8d88, #4a4c49 20%, #4a4c49 80%, #8b8d88); }
+.ibtn.l { left: -3px; } .ibtn.r { right: -3px; }
+.ibtn.action { top: 16.5%; height: 4.4%; } .ibtn.up { top: 24.5%; height: 7.8%; } .ibtn.down { top: 34.2%; height: 7.8%; } .ibtn.power { top: 28%; height: 12.5%; }
+.ibezel { background: #060606; border-radius: 55px; padding: 10px; box-shadow: inset 0 0 0 1.5px #1d1d1d; }
+.iscreen { position: relative; aspect-ratio: 393 / 852; border-radius: 45px; overflow: hidden; background: #F4F5F0; color: #11231A; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", "Helvetica Neue", sans-serif; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 31.5%; height: 29px; border-radius: 16px; background: #000; z-index: 5; }
+.island::after { content: ""; position: absolute; right: 11px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2a3350, #0b0d16 60%); }
+.istatus { flex: none; height: 51px; display: flex; align-items: center; justify-content: space-between; padding: 0 27px 0 35px; }
+.istatus time { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.istatus span { display: flex; align-items: center; gap: 5px; }
+.istatus svg { display: block; fill: currentColor; }
+.app-head { flex: none; padding: 6px 18px 0; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; }
+.app-bar b { font: 800 17px var(--display); letter-spacing: -0.04em; display: flex; align-items: center; gap: 5px; }
+.app-bar i { width: 30px; height: 30px; border-radius: 50%; background: #11231A; color: #F4F5F0; font: 600 14px/30px var(--display); text-align: center; font-style: normal; }
+.app-title { font: 800 25px/1.08 var(--display); letter-spacing: -0.03em; margin: 12px 0 4px; }
+.app-sub { font-size: 12.5px; color: #5A6A60; }
+.seg { display: flex; background: #E3E6DC; border-radius: 9px; padding: 2px; margin: 12px 0 10px; font-size: 12.5px; font-weight: 500; text-align: center; }
+.seg span { flex: 1; padding: 5px 0; border-radius: 7px; }
+.seg .on { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.app-list { flex: 1; min-height: 0; overflow: hidden; padding: 0 18px; display: flex; flex-direction: column; gap: 8px; }
+.rep { flex: none; display: grid; grid-template-columns: 34px 1fr; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 11px; box-shadow: 0 0 0 .5px rgba(17,35,26,.12); }
+.rep .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #E1F0E5; color: #1E7B40; }
+.rep .ico.o { background: #FFE6DB; color: #C63F0C; } .rep .ico.g { background: #E8E6DF; color: #55524a; }
+.rep .ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rep .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.rep .top b { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+.rep .top span { font-size: 11px; color: #8a968d; white-space: nowrap; }
+.rep p { font-size: 12.5px; line-height: 1.32; color: #3c4a41; margin-top: 1px; }
+.rep .chip { display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #EEF0E9; color: #5A6A60; }
+.rep .chip.hot { background: #FF5A1F; color: #1b0d05; }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; padding: 8px 14px 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; background: rgba(250,251,247,.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: .5px solid rgba(17,35,26,.16); }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: #8a968d; }
+.tab.on { color: #1E7B40; }
+.tab svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tab.plus span { width: 46px; height: 46px; margin-top: -4px; border-radius: 50%; background: #FF5A1F; color: #1b0d05; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(255,90,31,.9); }
+.tab.plus svg { stroke-width: 2.4; }
+.homebar { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 35%; height: 5px; border-radius: 3px; background: #11231A; z-index: 6; }
+.brokenimg { border: 1px solid #999; padding: 14px; font: 16px "Courier New", monospace; color: #444; }
+.sticker { position: absolute; z-index: 8; right: -58px; top: 104px; background: var(--cite); color: #1b0d05; font: 800 15px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; padding: 14px 16px; transform: rotate(8deg); box-shadow: 0 10px 22px -10px rgba(0,0,0,.5); text-align: center; }
+.sticker span { display: block; font: 500 10.5px var(--mono); letter-spacing: .06em; margin-top: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sticker { animation: slap .5s cubic-bezier(.2,1.6,.4,1) .5s both; }
+  @keyframes slap { from { transform: rotate(-14deg) scale(2.2); opacity: 0; } to { transform: rotate(8deg) scale(1); opacity: 1; } }
+}
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.stat { padding: 26px 20px 24px 0; }
+.stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.stat strong { font: 800 clamp(30px, 4vw, 46px)/1 var(--display); letter-spacing: -0.03em; display: block; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14.5px; color: var(--muted); display: block; margin-top: 8px; }
+
+section { padding: 88px 0; }
+.sec-head { max-width: 760px; margin-bottom: 44px; }
+.sec-head h2 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; margin: 14px 0 16px; }
+.sec-head p { color: var(--muted); font-size: 19px; }
+
+/* big quote band */
+.band { background: var(--ink); color: var(--paper); padding: 96px 0; }
+.band h2 { font-size: clamp(38px, 6.6vw, 92px); font-weight: 800; }
+.band h2 span { color: var(--cite); }
+.band p { margin-top: 26px; font-size: 19px; color: #B9C6BC; max-width: 36em; }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.feat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; }
+.feat.wide { grid-column: span 3; }
+.feat.flat { background: transparent; border-style: dashed; border-color: var(--muted); }
+.feat h3 { font-size: 24px; font-weight: 700; }
+.feat p { color: var(--muted); font-size: 16px; }
+.feat .tag { font: 500 12px var(--mono); color: var(--lawn); letter-spacing: .05em; text-transform: uppercase; }
+.gauge { margin-top: auto; padding-top: 14px; }
+.gauge-bar { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--lawn) 0 70%, var(--cite) 70% 100%); position: relative; }
+.gauge-bar i { position: absolute; left: 72%; top: -6px; width: 3px; height: 24px; background: var(--ink); }
+.gauge-lbl { display: flex; justify-content: space-between; font: 400 12px var(--mono); color: var(--muted); margin-top: 8px; }
+.swatches { display: flex; gap: 10px; margin-top: auto; padding-top: 14px; }
+.sw { flex: 1; font: 400 11.5px/1.3 var(--mono); color: var(--muted); }
+.sw i { display: block; height: 54px; border-radius: 8px; margin-bottom: 7px; border: 1px solid var(--line); }
+
+/* reports */
+.reports { background: var(--greige); }
+.reports .sec-head p { color: #4b4a41; }
+.feed { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.post { background: var(--panel); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.post h3 { font: 700 19px/1.2 var(--display); letter-spacing: -0.01em; }
+.post p { font-size: 16px; }
+.post .meta { font: 400 12.5px var(--mono); color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.post .status { color: #A33708; }
+.module { margin-top: 28px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 20px 22px; border: 1.5px dashed var(--ink); border-radius: 14px; }
+.module p { flex: 1 1 320px; }
+.module .pill { font: 500 12.5px var(--mono); background: var(--ink); color: var(--paper); padding: 7px 12px; border-radius: 999px; }
+
+/* kids */
+.kids { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.kids h2 { font-size: clamp(34px, 4.8vw, 62px); font-weight: 800; margin-top: 14px; }
+.kids h2 span { color: var(--lawn); }
+.kidlist { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.kidlist li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.kidlist b { font: 700 19px var(--display); }
+.kidlist span { color: var(--muted); font-size: 15.5px; grid-column: 1; }
+.kidlist code { font: 500 12.5px var(--mono); color: #A33708; grid-row: 1; grid-column: 2; align-self: center; }
+
+/* finder */
+.finder { background: var(--panel); border: 1.5px solid var(--ink); border-radius: var(--r); padding: 34px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
+.finder h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; }
+.finder > div > p { color: var(--muted); margin: 12px 0 22px; }
+.ticket { background: var(--cite); color: #1b0d05; padding: 24px; min-height: 210px; display: flex; flex-direction: column; gap: 10px; font-family: var(--mono); font-size: 13px; transform: rotate(-1.2deg); }
+.ticket h3 { font: 800 25px/1.08 var(--display); letter-spacing: -0.02em; }
+.ticket .row { display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed rgba(27,13,5,.5); padding-top: 9px; margin-top: auto; }
+
+/* pricing */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.tier { border: 1px solid var(--line); background: var(--panel); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.tier.top { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tier.top .price small, .tier.top li, .tier.top .who { color: #B9C6BC; }
+.tier h3 { font-size: 26px; font-weight: 700; }
+.who { color: var(--muted); font-size: 15px; }
+.price { font: 800 46px/1 var(--display); letter-spacing: -0.03em; }
+.price small { font: 400 14px var(--body); color: var(--muted); letter-spacing: 0; }
+.tier ul { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; color: var(--muted); flex: 1; }
+
+/* testimonials */
+.quotes { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+.q { padding: 24px 0 0; border-top: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 14px; }
+.q p { font: 500 21px/1.3 var(--display); letter-spacing: -0.01em; }
+.q:first-child p { font-size: 28px; }
+.q cite { font-style: normal; font-size: 14.5px; color: var(--muted); margin-top: auto; }
+
+footer { background: var(--ink); color: #B9C6BC; padding: 64px 0 40px; font-size: 14.5px; }
+footer h2 { color: var(--paper); font-size: clamp(32px, 4.6vw, 60px); font-weight: 800; margin-bottom: 26px; }
+.legal { margin-top: 48px; padding-top: 22px; border-top: 1px solid #2c4034; display: grid; gap: 10px; max-width: 70ch; }
+.legal strong { color: var(--paper); }
+
+/* Qaren Go */
+.go { background: var(--ink); color: var(--paper); }
+.go .eyebrow { color: var(--cite); }
+.go-top { display: grid; grid-template-columns: .9fr 1.2fr; gap: 64px; align-items: center; }
+.go h2 { font-size: clamp(34px, 5vw, 66px); font-weight: 800; margin: 14px 0 18px; }
+.go h2 span { color: var(--cite); }
+.go .lede { color: #B9C6BC; }
+.ladder { list-style: none; counter-reset: rung; margin: 30px 0 0; padding: 0; border-top: 1px solid #2c4034; }
+.ladder li { counter-increment: rung; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #2c4034; }
+.ladder li::before { content: counter(rung); font: 500 13px var(--mono); color: var(--cite); }
+.ladder b { font: 700 19px var(--display); }
+.ladder span { font: 400 12.5px var(--mono); color: #B9C6BC; text-align: right; }
+.go-note { margin-top: 18px; font-size: 14.5px; color: #B9C6BC; }
+.go-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; margin-top: 72px; }
+.go-feats h3 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+.go-feats p { color: #B9C6BC; font-size: 15.5px; }
+.go .iphone { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 44px 70px -30px rgba(0,0,0,.8); }
+.map { flex: 1; min-height: 0; position: relative; background: #E6EADD; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map-chip { position: absolute; top: 8px; left: 14px; right: 14px; background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 12px; box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); display: flex; justify-content: space-between; gap: 8px; }
+.map-chip b { font-weight: 600; }
+.map-chip span { color: #1E7B40; font-weight: 600; white-space: nowrap; }
+.istatus.over { position: relative; z-index: 2; background: #E6EADD; }
+.sheet { flex: none; position: relative; margin-top: -18px; background: #fff; border-radius: 22px 22px 0 0; padding: 8px 18px 26px; box-shadow: 0 -8px 24px -12px rgba(0,0,0,.3); }
+.sheet::before { content: ""; display: block; width: 36px; height: 5px; border-radius: 3px; background: #D5DACE; margin: 0 auto 10px; }
+.sheet h4 { font: 800 21px/1.1 var(--display); letter-spacing: -0.03em; margin: 0; }
+.sheet .sub { font-size: 12.5px; color: #5A6A60; margin-top: 3px; }
+.mgr { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center; margin: 12px 0; padding: 10px 0; border-top: .5px solid #D5DACE; border-bottom: .5px solid #D5DACE; }
+.mgr i { width: 42px; height: 42px; border-radius: 50%; background: #E1F0E5; color: #1E7B40; font: 700 17px/42px var(--display); text-align: center; font-style: normal; }
+.mgr b { font-size: 14px; font-weight: 600; display: block; }
+.mgr small { font-size: 11.5px; color: #5A6A60; display: block; line-height: 1.3; }
+.mgr .stars { font-size: 13px; font-weight: 600; text-align: right; }
+.mgr .stars small { font-weight: 400; }
+.sbtns { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
+.sbtns span { text-align: center; font-size: 13.5px; font-weight: 600; padding: 11px 0; border-radius: 12px; background: #FF5A1F; color: #1b0d05; }
+.sbtns span + span { background: #EEF0E9; color: #A9B2AA; text-decoration: line-through; }
+@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 1.8s ease-out infinite; transform-origin: center; transform-box: fill-box; } @keyframes pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(3.2); opacity: 0; } } }
+html.classic .go { background: #fff; color: #000; }
+html.classic .go .lede, html.classic .ladder span, html.classic .go-note, html.classic .go-feats p { color: #222; }
+html.classic .go h2 { font-size: 28px; }
+html.classic .go h2 span, html.classic .go .eyebrow, html.classic .ladder li::before { color: #CC0000; }
+html.classic .go-top, html.classic .go-feats { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+html.classic .ladder, html.classic .ladder li { border-color: #999; }
+@media (max-width: 880px) { .go-top { grid-template-columns: 1fr; gap: 40px; } .go-feats { grid-template-columns: 1fr; margin-top: 48px; } }
+
+.classic-only { display: none; }
+
+@media (max-width: 880px) {
+  .hero, .kids, .finder { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .features { grid-template-columns: 1fr 1fr; }
+  .feat, .feat.wide { grid-column: span 1; }
+  .feed, .tiers, .quotes { grid-template-columns: 1fr; }
+  .sticker { right: -10px; top: 96px; }
+  section { padding: 64px 0; }
+}
+@media (max-width: 520px) {
+  .features { grid-template-columns: 1fr; }
+  .nav-links a { display: none; }
+  .finder { padding: 22px; }
+}
+
+/* ===== Classic Mode: the internet as it was meant to be ===== */
+html.classic {
+  --paper: #FFFFFF; --panel: #FFFFFF; --ink: #000000; --muted: #222222; --lawn: #006400;
+  --cite: #FFFF66; --greige: #EEEEEE; --line: #999999;
+  --display: "Times New Roman", Times, serif; --body: "Times New Roman", Times, serif; --mono: "Courier New", Courier, monospace;
+  --r: 0px; --shadow: none; --wrap: 900px;
+}
+html.classic body { font-size: 21px; line-height: 1.4; }
+html.classic .classic-only { display: block; }
+html.classic .modern-only { display: none; }
+html.classic h1, html.classic h2, html.classic h3 { letter-spacing: 0; line-height: 1.15; font-weight: 700; }
+html.classic .hero h1 { font-size: 34px; }
+html.classic .sec-head h2, html.classic .band h2, html.classic .kids h2, html.classic .finder h2, html.classic footer h2 { font-size: 28px; }
+html.classic .band h2 span, html.classic .kids h2 span, html.classic .hero h1 em { color: #CC0000; }
+html.classic a, html.classic .nav-links a { color: #0000EE; text-decoration: underline; font-weight: 400; font-size: inherit; }
+html.classic a:visited { color: #551A8B; }
+html.classic .logo { color: #551A8B; font-size: 30px; }
+html.classic .btn, html.classic .modebtn { font: 400 17px Arial, sans-serif; border-radius: 3px; background: #E4E4E4; color: #000; border: 2px outset #CCC; box-shadow: none; padding: 5px 12px; text-decoration: none; }
+html.classic .hero { grid-template-columns: 1fr; padding: 16px 0 30px; gap: 20px; }
+html.classic .iphone { display: none; }
+html.classic .phone-wrap { width: 100%; justify-self: start; }
+html.classic .sticker { position: static; transform: none; animation: none; display: inline-block; border: 1px solid #000; margin: 0 0 10px; box-shadow: none; }
+html.classic section, html.classic .band { padding: 26px 0; border-top: 1px solid #999; }
+html.classic .band, html.classic footer { background: #fff; color: #000; }
+html.classic .band p, html.classic footer, html.classic .tier.top .price small, html.classic .tier.top li, html.classic .tier.top .who { color: #222; }
+html.classic footer h2, html.classic .legal strong { color: #000; }
+html.classic .stats { grid-template-columns: 1fr 1fr; border-width: 1px; }
+html.classic .stat strong { font-size: 26px; }
+html.classic .features, html.classic .feed, html.classic .tiers, html.classic .quotes, html.classic .kids, html.classic .finder { grid-template-columns: 1fr; gap: 0; }
+html.classic .feat, html.classic .feat.wide { grid-column: auto; border: 0; border-bottom: 1px dotted #999; padding: 12px 0; }
+html.classic .gauge, html.classic .swatches { display: none; }
+html.classic .reports { background: #fff; }
+html.classic .post { padding: 10px 0; border-bottom: 1px dotted #999; }
+html.classic .post h3 { text-transform: uppercase; color: #0000EE; text-decoration: underline; font-size: 21px; }
+html.classic .post h3::after { content: "!!!"; }
+html.classic .tier, html.classic .tier.top { background: #fff; color: #000; border: 0; border-bottom: 1px dotted #999; padding: 12px 0; }
+html.classic .price { font-size: 26px; }
+html.classic .ticket { transform: none; border: 2px solid #000; }
+html.classic .finder { border-width: 1px; padding: 14px; gap: 14px; }
+html.classic .q p, html.classic .q:first-child p { font-size: 21px; font-weight: 400; }
+html.classic .q { border-top: 0; padding: 8px 0; }
+html.classic .module { border: 1px solid #000; }
+html.classic .module .pill { background: #fff; color: #000; border: 1px solid #000; border-radius: 0; }
+.board { background: #FFFFCC; border: 1px solid #999; padding: 10px 14px; margin: 8px 0; font-size: 19px; }
+.board b { color: #CC0000; }
+.crumbs { font-size: 17px; padding: 6px 0; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"></span>Qaren <small class="modern-only">/ˈkɛr.ən/</small></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#reports">Reports</a>
+      <a href="#go">Qaren Go</a>
+      <a href="#pricing">Pricing</a>
+      <button class="modebtn" id="modeBtn" type="button" aria-pressed="false">Too fancy? Classic Mode</button>
+      <button class="btn" type="button" data-waitlist>Get the app</button>
+    </div>
+  </nav>
+  <div class="classic-only">
+    <div class="crumbs">qaren &gt; whispering pines phase II &gt; community &gt; <a href="#reports">grievances</a> &gt; <a href="#reports">more grievances</a></div>
+    <div class="board"><b>PLEASE READ BEFORE POSTING.</b> Re: Re: Re: FW: whoever keeps parking the WHITE VAN on Larkspur. You know who you are. We do not, which is why we are asking. TEXT SIZE HAS BEEN SET TO LARGE FOR YOUR CONVENIENCE.</div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Anonymous neighborhood compliance</p>
+        <h1>Now that you have no business of your own, it is time to get involved in <em>everyone else's business!</em></h1>
+        <p class="lede">Qaren is the anonymous reporting app for homeowners with high standards, a clear view of the street, and nothing scheduled until Thursday.</p>
+        <div class="cta">
+          <button class="btn loud" type="button" data-waitlist>Start reporting free</button>
+          <a class="btn ghost" href="#finder">Find a violation near me</a>
+        </div>
+        <p class="waitlist" id="waitlist" hidden>Qaren is in closed beta at Whispering Pines Phase II. You are number 4,112 on the waitlist, directly behind Linda. Linda has been notified. Linda has concerns.</p>
+        <p class="fine">No sign-up. No name. No talking to anyone, ever.</p>
+      </div>
+      <div class="phone-wrap">
+        <div class="sticker">Violation<span>NO. 0047-B · UNSIGNED</span></div>
+        <div class="brokenimg classic-only">[x] qaren_app_screenshot_FINAL(2).bmp<br>Image could not be displayed. Ask your grandson.</div>
+        <div class="iphone" role="img" aria-label="The Qaren app on a phone, showing a feed of nearby reports about lawns, bins and unfamiliar cars">
+          <i class="ibtn l action"></i><i class="ibtn l up"></i><i class="ibtn l down"></i><i class="ibtn r power"></i>
+          <div class="ibezel"><div class="iscreen" aria-hidden="true">
+            <div class="island"></div>
+            <div class="istatus">
+              <time>9:41</time>
+              <span>
+                <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.67" y="4.8" width="3" height="6.2" rx=".8"/><rect x="9.33" y="2.4" width="3" height="8.6" rx=".8"/><rect x="14" y="0" width="3" height="11" rx=".8"/></svg>
+                <svg width="16" height="11.5" viewBox="0 0 16 11.5"><path d="M8 2.4c2.2 0 4.3.85 5.85 2.3a.3.3 0 0 0 .42 0l.75-.76a.3.3 0 0 0 0-.43A10.1 10.1 0 0 0 8 .7C5.4.7 2.9 1.7.98 3.5a.3.3 0 0 0 0 .43l.75.76c.12.12.3.12.42 0A8.5 8.5 0 0 1 8 2.4z"/><path d="M8 5.7c1.2 0 2.35.44 3.25 1.23.12.11.3.1.42 0l.75-.77a.3.3 0 0 0 0-.43A6.5 6.5 0 0 0 8 4a6.5 6.5 0 0 0-4.42 1.73.3.3 0 0 0 0 .43l.75.76c.12.12.3.12.42 0A4.9 4.9 0 0 1 8 5.7z"/><path d="M10.3 8.4a.3.3 0 0 0 0-.44A3.5 3.5 0 0 0 8 7.1c-.85 0-1.66.3-2.3.86a.3.3 0 0 0 0 .44l2.1 2.12c.11.11.3.11.4 0z"/></svg>
+                <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><path d="M24 4.1v3.8c.8-.33 1.4-1.05 1.4-1.9s-.6-1.57-1.4-1.9z" opacity=".45"/></svg>
+              </span>
+            </div>
+            <div class="app-head">
+              <div class="app-bar"><b><span class="mark"></span>Qaren</b><i>?</i></div>
+              <div class="app-title">Good morning,<br>Anonymous.</div>
+              <div class="app-sub">14 homes watched · 3 new</div>
+              <div class="seg"><span class="on">Nearby</span><span>Watching</span><span>Mine</span></div>
+            </div>
+            <div class="app-list">
+              <div class="rep"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20c0-5 1-9 2-11 1 3 2 6 2 11M10 20c0-7 1-12 2-15 1 3 2 8 2 15M16 20c0-5 1-8 2-10 1 2 2 5 2 10M3 20h18"/></svg></span><div><div class="top"><b>Lawn height</b><span>8 min</span></div><p>Grass at the corner lot is visibly taller on the left side.</p><span class="chip">31 photos · Filed</span></div></div>
+              <div class="rep"><span class="ico o"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></span><div><div class="top"><b>Bin at curb</b><span>22 min</span></div><p>Pickup was at 7:10. It is now 9:41.</p><span class="chip hot">Escalated</span></div></div>
+              <div class="rep"><span class="ico g"><svg viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2M20 16v2M4 12h16"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.500" cy="14" r=".6"/></svg></span><div><div class="top"><b>Unfamiliar sedan</b><span>1 hr</span></div><p>Driver waved at me. Unclear why.</p><span class="chip">12 photos · Under review</span></div></div>
+              <div class="rep"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7c0 4 2 6 5 6s5-2 5-6"/></svg></span><div><div class="top"><b>Wind chimes</b><span>2 hr</span></div><p>Audible from the sidewalk if you stand very still.</p><span class="chip">Filed</span></div></div>
+            </div>
+            <div class="tabbar">
+              <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Feed</div>
+              <div class="tab"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</div>
+              <div class="tab plus"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
+              <div class="tab"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM12.500 8.500L4 17v3h3l8.500-8.500M13 20h7"/></svg>Board</div>
+              <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Me</div>
+            </div>
+            <div class="homebar"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>4.2M</strong><span>citations filed since launch</span></div>
+      <div class="stat"><strong>11 sec</strong><span>average time from noticing to reporting</span></div>
+      <div class="stat"><strong>0</strong><span>conversations had with an actual neighbor</span></div>
+      <div class="stat"><strong>100%</strong><span>anonymous, although everyone assumes it was you</span></div>
+    </div>
+  </div>
+
+  <div class="band" style="margin-top:88px">
+    <div class="wrap">
+      <h2>You worked hard, and your sense of entitlement <span>works harder.</span></h2>
+      <p>Forty years of meetings prepared you for this. Qaren turns a lifetime of management experience into something the whole cul-de-sac can feel.</p>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Features</p>
+        <h2>Everything you need to care this much.</h2>
+        <p>Built with the latest technology, most of which you will call your grandson about.</p>
+      </div>
+      <div class="features">
+        <div class="feat wide">
+          <span class="tag">Computer vision</span>
+          <h3>Lawn Height AI</h3>
+          <p>Point your phone at any yard. Qaren measures blade height to the tenth of an inch and drafts the letter for you.</p>
+          <div class="gauge"><div class="gauge-bar"><i></i></div><div class="gauge-lbl"><span>0 in</span><span>Covenant max 3.5 in</span><span>Observed 3.6 in</span></div></div>
+        </div>
+        <div class="feat wide">
+          <span class="tag">Color science</span>
+          <h3>Paint Swatch Deviation</h3>
+          <p>Detects exterior colors that drift from the approved palette, including colors that are technically approved but that you don't care for.</p>
+          <div class="swatches">
+            <div class="sw"><i style="background:#D3CCBC"></i>Approved: Agreeable Greige</div>
+            <div class="sw"><i style="background:#D6CDB9"></i>Observed: A Different Greige</div>
+            <div class="sw"><i style="background:#2F6FB5"></i>Observed: Joy</div>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="tag">Alerts</span>
+          <h3>Trash Can Curfew</h3>
+          <p>A push notification the moment a bin has been at the curb one minute past pickup. Includes a countdown, for suspense.</p>
+        </div>
+        <div class="feat">
+          <span class="tag">Logging</span>
+          <h3>Unfamiliar Vehicle Log</h3>
+          <p>Record every car you don't recognize. After 30 days, Qaren confirms it belonged to someone's daughter.</p>
+        </div>
+        <div class="feat">
+          <span class="tag">Privacy</span>
+          <h3>Anonymous Mode</h3>
+          <p>They will never know it was you. They will know it was someone. They will think it was Linda.</p>
+        </div>
+        <div class="feat wide flat">
+          <span class="tag">New</span>
+          <h3>Unfamiliarity Detector</h3>
+          <p>Automatically flags anything you have not personally seen before as suspicious. Foods, holidays, languages, footwear customs, the concept of grandparents living at home. No research required.</p>
+        </div>
+        <div class="feat wide flat">
+          <span class="tag">Hardware</span>
+          <h3>Blinds Mode</h3>
+          <p>Dims your screen so the glow can't be seen from the street while you watch from the front room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reports" id="reports">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" style="color:var(--ink)">Trending in your area</p>
+        <h2>Having neighbors is nice… when they follow the rules.</h2>
+        <p>Real reports from members who noticed something new and did not ask a single follow-up question.</p>
+      </div>
+      <div class="feed">
+        <article class="post">
+          <h3>Strong smell coming from the house with the blue door</h3>
+          <p>Spices I cannot identify. It has been going since noon and it smells incredible. Reported.</p>
+          <div class="meta"><span>Marigold Ct</span><span class="status">Status: she brought me a plate</span></div>
+        </article>
+        <article class="post">
+          <h3>Nine cars at one house since Thursday</h3>
+          <p>I was told it is a "holiday." I checked my calendar, the one from the bank. It is not a holiday.</p>
+          <div class="meta"><span>Larkspur Ln</span><span class="status">Status: it was a holiday</span></div>
+        </article>
+        <article class="post">
+          <h3>Lights on house. It is October</h3>
+          <p>Christmas is two months away. They were very friendly about it and gave me a box of sweets. Citation stands.</p>
+          <div class="meta"><span>Birchview Dr</span><span class="status">Status: sweets were excellent</span></div>
+        </article>
+        <article class="post">
+          <h3>Music not in English after 6 pm</h3>
+          <p>Unable to determine whether the lyrics violate the covenant. Requesting the board listen to all of it.</p>
+          <div class="meta"><span>Quail Hollow</span><span class="status">Status: board is now fans</span></div>
+        </article>
+        <article class="post">
+          <h3>Man doing slow movements in driveway at 6 am</h3>
+          <p>Every morning. Very calm. Looks peaceful. I don't trust it.</p>
+          <div class="meta"><span>Fox Run</span><span class="status">Status: it is exercise</span></div>
+        </article>
+        <article class="post">
+          <h3>Vegetables growing in the FRONT yard</h3>
+          <p>Vegetables go in the back. The grandmother offered me a tomato. I accepted it as evidence.</p>
+          <div class="meta"><span>Marigold Ct</span><span class="status">Status: evidence was delicious</span></div>
+        </article>
+        <article class="post">
+          <h3>Whole family removes shoes before going inside</h3>
+          <p>All of them, every time. What is going on in there that the floors need to be that clean.</p>
+          <div class="meta"><span>Birchview Dr</span><span class="status">Status: reporter's carpet reviewed</span></div>
+        </article>
+        <article class="post">
+          <h3>Three generations living in one house</h3>
+          <p>Section 4.2 says single family. I counted at least one family. They all seem to like each other, which is unusual.</p>
+          <div class="meta"><span>Larkspur Ln</span><span class="status">Status: that is a family</span></div>
+        </article>
+      </div>
+      <div class="module">
+        <p><strong>Cultural Context Module.</strong> Explains what you are looking at before you report it. Free on every plan since day one.</p>
+        <span class="pill">Downloads to date: 0</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap kids">
+      <div>
+        <p class="eyebrow">Qaren Junior Watch</p>
+        <h2>Children are the future, but they <span>don't help property values.</span></h2>
+        <p class="lede" style="margin-top:20px">You raised yours. Nobody said you had to listen to anyone else's.</p>
+      </div>
+      <ul class="kidlist">
+        <li><b>Chalk Detection</b><code>§ 7.1 DEFACEMENT</code><span>Identifies hopscotch grids and rainbows on common-area concrete.</span></li>
+        <li><b>Lemonade Stand Permit Lookup</b><code>§ 12 COMMERCE</code><span>Verifies licensing, signage size and whether the lemonade is from a mix.</span></li>
+        <li><b>Laughter Decibel Meter</b><code>§ 3.4 NOISE</code><span>Measures joy from up to four houses away.</span></li>
+        <li><b>Basketball Hoop Radar</b><code>§ 9 STRUCTURES</code><span>Tracks portable hoops left facing the street overnight.</span></li>
+        <li><b>Bicycle On Lawn Alert</b><code>§ 5 STORAGE</code><span>Timestamped. The bicycle was there for eleven minutes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="go" id="go">
+    <div class="wrap">
+      <div class="go-top">
+        <div class="phone-wrap">
+          <div class="iphone" role="img" aria-label="Qaren Go on a phone. A map shows a manager named Derek walking toward the customer service counter, four minutes away.">
+            <i class="ibtn l action"></i><i class="ibtn l up"></i><i class="ibtn l down"></i><i class="ibtn r power"></i>
+            <div class="ibezel"><div class="iscreen" aria-hidden="true">
+              <div class="island"></div>
+              <div class="istatus over">
+              <time>9:41</time>
+              <span>
+                <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.67" y="4.8" width="3" height="6.2" rx=".8"/><rect x="9.33" y="2.4" width="3" height="8.6" rx=".8"/><rect x="14" y="0" width="3" height="11" rx=".8"/></svg>
+                <svg width="16" height="11.5" viewBox="0 0 16 11.5"><path d="M8 2.4c2.2 0 4.3.85 5.85 2.3a.3.3 0 0 0 .42 0l.75-.76a.3.3 0 0 0 0-.43A10.1 10.1 0 0 0 8 .7C5.4.7 2.9 1.7.98 3.5a.3.3 0 0 0 0 .43l.75.76c.12.12.3.12.42 0A8.5 8.5 0 0 1 8 2.4z"/><path d="M8 5.7c1.2 0 2.35.44 3.25 1.23.12.11.3.1.42 0l.75-.77a.3.3 0 0 0 0-.43A6.5 6.5 0 0 0 8 4a6.5 6.5 0 0 0-4.42 1.73.3.3 0 0 0 0 .43l.75.76c.12.12.3.12.42 0A4.9 4.9 0 0 1 8 5.7z"/><path d="M10.3 8.4a.3.3 0 0 0 0-.44A3.5 3.5 0 0 0 8 7.1c-.85 0-1.66.3-2.3.86a.3.3 0 0 0 0 .44l2.1 2.12c.11.11.3.11.4 0z"/></svg>
+                <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><path d="M24 4.1v3.8c.8-.33 1.4-1.05 1.4-1.9s-.6-1.57-1.4-1.9z" opacity=".45"/></svg>
+              </span>
+            </div>
+              <div class="map">
+                <svg viewBox="0 0 314 330" preserveAspectRatio="xMidYMid slice">
+                  <rect width="314" height="330" fill="#E6EADD"/>
+                  <g fill="#D3DBC8"><rect x="-10" y="60" width="120" height="96" rx="6"/><rect x="150" y="60" width="180" height="60" rx="6"/><rect x="150" y="150" width="96" height="110" rx="6"/><rect x="-10" y="186" width="120" height="160" rx="6"/><rect x="276" y="150" width="60" height="200" rx="6"/></g>
+                  <g stroke="#fff" stroke-width="18" stroke-linecap="round"><path d="M130 -10V340M-10 171H330M261 135V340M130 135H330"/></g>
+                  <g font-family="-apple-system, Figtree, sans-serif" font-size="9" fill="#7c8a80"><text x="24" y="80">AISLE 7 · SEASONAL</text><text x="158" y="80">RETURNS</text><text x="158" y="250">STOCKROOM</text><text x="24" y="206">CHECKOUT</text></g>
+                  <path d="M198 222 L198 171 L130 171 L130 128" fill="none" stroke="#1E7B40" stroke-width="3.500" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <circle class="pulse" cx="198" cy="222" r="8" fill="#1E7B40"/>
+                  <circle cx="198" cy="222" r="8" fill="#1E7B40" stroke="#fff" stroke-width="2.500"/>
+                  <text x="212" y="226" font-family="-apple-system, Figtree, sans-serif" font-size="10.500" font-weight="600" fill="#11231A">Derek</text>
+                  <path d="M130 100c-9 0-15 6.500-15 14.500 0 10 15 23.500 15 23.500s15-13.500 15-23.500c0-8-6-14.500-15-14.500z" fill="#FF5A1F" stroke="#fff" stroke-width="2"/>
+                  <circle cx="130" cy="114.500" r="4.500" fill="#fff"/>
+                </svg>
+                <div class="map-chip"><b>You · Customer Service</b><span>Arms: crossed</span></div>
+              </div>
+              <div class="sheet">
+                <h4>Your manager is 4 min away</h4>
+                <div class="sub">Derek has been briefed. He is finishing a deep breath.</div>
+                <div class="mgr"><i>D</i><div><b>Derek · Assistant Manager</b><small>9 years here. Has done nothing wrong.</small></div><div class="stars">★ 2.1<small>312 ratings</small></div></div>
+                <div class="sbtns"><span>Escalate to Regional</span><span>Cancel</span></div>
+              </div>
+              <div class="homebar"></div>
+            </div></div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">New · Qaren Go</p>
+          <h2>Your HOA has boundaries. <span>Your standards don't.</span></h2>
+          <p class="lede">The moment you leave the subdivision, Qaren switches to Go. One tap summons the nearest manager to wherever you are standing, so you can save your voice for the conversation.</p>
+          <ol class="ladder">
+            <li><b>The manager</b><span>avg. arrival 4 min</span></li>
+            <li><b>The manager's manager</b><span>swipe up once</span></li>
+            <li><b>Regional</b><span>he is driving in from another store</span></li>
+            <li><b>Corporate</b><span>hold music included</span></li>
+            <li><b>A Strongly Worded Review</b><span>drafted for you, 900 words</span></li>
+          </ol>
+          <p class="go-note">Derek's rating is 2.1 stars. Every one of his 312 ratings came from a Qaren member. His other reviews are lovely.</p>
+        </div>
+      </div>
+      <div class="go-feats">
+        <div><h3>Pre-Summon</h3><p>Request a manager from the parking lot, before anything has gone wrong. Something will.</p></div>
+        <div><h3>Coupon Arbitration</h3><p>Generates the legal argument for why it should still be honored. Expired in 2019. Different store.</p></div>
+        <div><h3>"I Know The Owner" Badge</h3><p>A verified badge to show staff. Verification confirms that you do not know the owner.</p></div>
+        <div><h3>Tone Detector</h3><p>Listens to the cashier and alerts you if there was a tone. There was no tone. Alert sent anyway.</p></div>
+        <div><h3>Line Audit</h3><p>Counts the items of the person ahead of you in the express lane. Fourteen. The sign says twelve.</p></div>
+        <div><h3>Receipt Mode</h3><p>You kept the receipt. You always keep the receipt. Qaren keeps them all, back to 1994.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finder">
+    <div class="wrap">
+      <div class="finder">
+        <div>
+          <p class="eyebrow">Try it now</p>
+          <h2>There is always a violation. You just have to look.</h2>
+          <p>Our patented engine guarantees a finding on every street, including yours.</p>
+          <button class="btn" id="findBtn" type="button">Find a violation near me</button>
+        </div>
+        <div class="ticket" aria-live="polite">
+          <span id="tNo">NOTICE NO. 0047-B</span>
+          <h3 id="tWhat">Wind chimes audible from the sidewalk</h3>
+          <span id="tWhy">Recommended action: three-page letter, laminated.</span>
+          <div class="row"><span id="tWhere">Larkspur Ln</span><span>Reported by: Anonymous</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Plans for every level of concern.</h2>
+        <p>All plans are billed to a fixed income and include the senior discount, which you will ask about anyway.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Concerned</h3>
+          <p class="who">For the homeowner who has simply noticed a few things.</p>
+          <div class="price">$0 <small>forever</small></div>
+          <ul><li>5 anonymous reports a day</li><li>1 manager Summon a month</li><li>Lawn Height AI, front yards only</li><li>Weekly digest: "Things I Saw"</li></ul>
+          <button class="btn ghost" type="button" data-waitlist>Start noticing</button>
+        </div>
+        <div class="tier">
+          <h3>Very Concerned</h3>
+          <p class="who">For when it has gone on long enough.</p>
+          <div class="price">$9.99 <small>a month</small></div>
+          <ul><li>Unlimited reports</li><li>Unlimited Summons with Qaren Go</li><li>Back yard coverage, by drone or by fence</li><li>Letter templates in three tones: Firm, Disappointed, Certified Mail</li><li>Speak-to-the-manager hotline</li></ul>
+          <button class="btn" type="button" data-waitlist>Escalate</button>
+        </div>
+        <div class="tier top">
+          <h3>Board Member</h3>
+          <p class="who">For those who ran unopposed.</p>
+          <div class="price">$29.99 <small>a month</small></div>
+          <ul><li>Everything in Very Concerned</li><li>Skip straight to Regional</li><li>Retroactive citations back to 1987</li><li>Priority review for people you already dislike</li><li>Rewrite the bylaws from your phone</li><li>A gavel sound on every notification</li></ul>
+          <button class="btn loud" type="button" data-waitlist>Call the meeting to order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="quotes">
+        <blockquote class="q" style="margin:0"><p>I have never met the family across the street, but I know their recycling schedule, their Wi-Fi name and when the husband gets home.</p><cite>Verified member, 1,204 reports</cite></blockquote>
+        <blockquote class="q" style="margin:0"><p>I used to golf. This is better. Nobody keeps score in golf the way I keep score now.</p><cite>Retired regional VP, Board Member plan</cite></blockquote>
+        <blockquote class="q" style="margin:0"><p>My kids don't call, but my citations get answered within ten business days.</p><cite>Verified member, Fox Run</cite></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The street won't watch itself.</h2>
+    <button class="btn loud" type="button" data-waitlist>Get Qaren</button>
+    <div class="legal">
+      <p><strong>Qaren is not a real app.</strong> This page is satire. No reports are collected, no one is being watched, and the streets named here do not exist.</p>
+      <p>Qaren is not responsible for being right. Anonymous Mode does not protect you from the look Linda gives you at the mailbox. If you are curious about something your neighbors are doing, the fastest known method is still to ask them.</p>
+      <p>© Whispering Pines Phase II Technologies. All rights reserved, and several of yours too.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, modeBtn = document.getElementById('modeBtn');
+  function setMode(classic, save) {
+    root.classList.toggle('classic', classic);
+    modeBtn.textContent = classic ? 'BACK TO THE FANCY ONE' : 'Too fancy? Classic Mode';
+    modeBtn.setAttribute('aria-pressed', classic ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('qaren-mode', classic ? 'classic' : 'modern'); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('qaren-mode'); } catch (e) {}
+  setMode(location.hash === '#classic' || (location.hash !== '#modern' && saved === 'classic'), false);
+  modeBtn.addEventListener('click', function () {
+    var next = !root.classList.contains('classic');
+    setMode(next, true);
+    try { history.replaceState(null, '', next ? '#classic' : '#modern'); } catch (e) {}
+  });
+  addEventListener('hashchange', function () {
+    if (location.hash === '#classic') setMode(true, false);
+    if (location.hash === '#modern') setMode(false, false);
+  });
+
+  var wl = document.getElementById('waitlist');
+  document.querySelectorAll('[data-waitlist]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      wl.hidden = false;
+      wl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  var what = [
+    'Wind chimes audible from the sidewalk', 'Garage door open for more than four minutes',
+    'Welcome mat is not welcoming', 'Holiday wreath still up on January 3rd',
+    'Mailbox numbers in a non-approved font', 'Hose left uncoiled overnight',
+    'Bird feeder attracting the wrong kind of birds', 'Car backed into driveway, intentions unknown',
+    'Porch light is the cool white kind', 'Flag is the correct flag but slightly too enthusiastic',
+    'Mulch is brown. The approved mulch is dark brown', 'Laughing on patio after 8:45 pm',
+    'Garden gnome facing my property', 'Package on porch for over two hours',
+    'Teenager walking with hood up, later identified as my grandson'
+  ];
+  var why = [
+    'Recommended action: three-page letter, laminated.', 'Recommended action: photograph daily until spring.',
+    'Recommended action: raise at the next meeting, then again under new business.',
+    'Recommended action: slow drive-by, twice.', 'Recommended action: note left on windshield, unsigned, in cursive.',
+    'Recommended action: stand at the window with arms crossed.', 'Recommended action: call the non-emergency line and stay on it.'
+  ];
+  var where = ['Larkspur Ln', 'Marigold Ct', 'Birchview Dr', 'Quail Hollow', 'Fox Run', 'Your own street'];
+  var last = -1;
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  document.getElementById('findBtn').addEventListener('click', function () {
+    var i; do { i = Math.floor(Math.random() * what.length); } while (i === last); last = i;
+    document.getElementById('tWhat').textContent = what[i];
+    document.getElementById('tWhy').textContent = pick(why);
+    document.getElementById('tWhere').textContent = pick(where);
+    document.getElementById('tNo').textContent = 'NOTICE NO. ' + String(1000 + Math.floor(Math.random() * 9000)) + '-' + pick(['A', 'B', 'C']);
+    this.textContent = 'Find another one';
+  });
+})();
+</script>
+</body>
+</html>
